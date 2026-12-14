@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIRO MARKET | #1 Pirotechnikos Hub'as</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c222e;
+      --border: #2a3242;
+      --text: #f3f5f8;
+      --muted: #9aa4b5;
+      --accent: #ff5500;
+      --accent-hover: #ff7326;
+      --gold: #ffb703;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+    header {
+      background: linear-gradient(135deg, #181012 0%, #26120b 50%, #121620 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 85, 0, 0.15);
+      border: 1px solid rgba(255, 85, 0, 0.4);
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff, #ffb703, #ff5500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 8px auto 0;
+      font-size: 15px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .banners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .banner.warn { border-left: 4px solid var(--gold); }
+    .banner.promo { border-left: 4px solid var(--accent); }
+    .banner h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--text); }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #3d485e; }
+    .card.sold-out { opacity: 0.72; }
+    .card-img-wrap {
+      background: #ffffff;
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 10px;
+    }
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .placeholder-img {
+      width: 100%;
+      height: 100%;
+      background: #1a202c;
+      color: #9aa4b5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge.in { background: #dcfce7; color: #15803d; }
+    .badge.out { background: #fee2e2; color: #b91c1c; }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      color: var(--accent-hover);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-spec {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .price.negotiable {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled {
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 720px;
+      background: #181d28;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .cart-bar.hidden { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .ref-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .toast.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-badge">💥 #1 PIROTECHNIKOS HUB'AS</div>
+  <h1>PIRO MARKET</h1>
+  <p>Petardos, dūminės, fejerverkai, kilimėliai ir bengališkos ugnelės. Susidėk krepšelį ir nukopijuok užsakymą į Discord arba Telegram!</p>
+</header>
+
+<div class="container">
+  <div class="banners">
+    <div class="banner warn">
+      <h3>⚠️ Šventinis pranešimas</h3>
+      <p>Dėl artėjančių Naujųjų metų kainos yra pakilusios, o pristatymas gali užtrukti šiek tiek ilgiau. Atsiprašome už nepatogumus!</p>
+    </div>
+    <div class="banner promo">
+      <h3>🎁 Naujųjų metų akcija – Dovanos abiems!</h3>
+      <p>Pakviesk draugą! Kai jis užsisakys ir paminės tavo vardą, <strong>ABU</strong> gausite po 1 nemokamą dėžutę pasirinktinai: <strong>Dum Bum Nano</strong> arba <strong>Dum Bum Micro</strong>.</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Ieškoti prekės..." oninput="renderProducts()" />
+    </div>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<!-- Floating Cart Bar -->
+<div class="cart-bar hidden" id="cartBar">
+  <div>
+    <strong id="cartCount">0 prekių</strong> • <span style="color: var(--gold); font-weight: 800;" id="cartTotal">0.00€</span>
+  </div>
+  <button class="btn" onclick="openCart()">🛒 Peržiūrėti užsakymą</button>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-backdrop hidden" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🛒 Tavo užsakymas</h3>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <input type="text" class="ref-input" id="refName" placeholder="Kas pakvietė? (Neprivaloma – akcijos dovanai)" />
+    <select class="ref-input" id="giftChoice">
+      <option value="">Pasirink dovaną (jei pakvietė draugas)</option>
+      <option value="Dum Bum Nano (40 vnt)">🎁 Dum Bum Nano (40 vnt)</option>
+      <option value="Dum Bum Micro (25 vnt)">🎁 Dum Bum Micro (25 vnt)</option>
+    </select>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+      <strong>Viso: <span style="color:var(--gold); font-size:18px;" id="modalTotal">0.00€</span></strong>
+      <button class="btn" onclick="copyOrder()">📋 Kopijuoti užsakymą</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast">Nukopijuota!</div>
+
+<script>
+// =========================================================================
+// 1. PREKIŲ SĄRAŠAS (AUTOMATINIS SINCHRONIZAVIMAS IŠ GOOGLE SHEETS CSV)
+// Stulpeliai: A=Name, B=Cat, C=Spec, D=Price, E=Ekopiro_URL, F=Status, G=Img
+// =========================================================================
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTU-7ssv_ZU1LnLLpfwI1okq4Ey8kHVEmGspVFZUERUctvM5fle_r8Ve0HtQmzxGYT-sTWXWmcK88no/pub?output=csv";
+
+// Atsarginis sąrašas (rodomas kol kraunasi arba jei nėra interneto)
+let PRODUCTS = [
+  { name: "Dum Bum nano", cat: "PETARDOS", spec: "40 vnt | 0.25g", price: 2.00, status: "Yra", img: "item_1" },
+  { name: "Dum Bum micro", cat: "PETARDOS", spec: "25 vnt | 0.35g", price: 2.00, status: "Išparduota", img: "item_2" }
+];
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+    else if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+    else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+      if (ch === '\r') i++;
+      row.push(cell.trim());
+      rows.push(row);
+      row = []; cell = "";
+    } else { cell += ch; }
+  }
+  if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+  return rows;
+}
+
+async function loadProductsFromSheet() {
+  try {
+    const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+    const res = await fetch(SHEET_CSV_URL + sep + "t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP klaida: " + res.status);
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+
+    const loaded = rows.slice(1)
+      .filter(r => r[0] && r[0].trim() !== "")
+      .map(r => {
+        const parsedPrice = parseFloat((r[3] || "").replace(",", ".").replace(/[^\d.]/g, ""));
+        return {
+          name: r[0].trim(),
+          cat: (r[1] || "PETARDOS").trim().toUpperCase(),
+          spec: (r[2] || "").trim(),
+          price: isNaN(parsedPrice) ? null : parsedPrice,
+          status: (r[5] || "Yra").trim(),
+          img: (r[6] || "").trim()
+        };
+      });
+
+    if (loaded.length > 0) {
+      PRODUCTS = loaded;
+    }
+  } catch (err) {
+    console.error("Nepavyko užkrauti iš Google Sheets:", err);
+  }
+  renderTabs();
+  renderProducts();
+}
+
+// =========================================================================
+// 2. SVETAINĖS LOGIKA
+// =========================================================================
+let activeCategory = "VISOS";
+let cart = {};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2400);
+}
+
+function getImageSrc(imgField) {
+  if (!imgField) return "";
+  if (imgField.startsWith("http://") || imgField.startsWith("https://") || imgField.startsWith("data:")) {
+    return imgField;
+  }
+  return (typeof IMAGES !== "undefined" && IMAGES[imgField]) ? IMAGES[imgField] : "";
+}
+
+function renderTabs() {
+  const cats = ["VISOS", ...new Set(PRODUCTS.map(p => p.cat))];
+  if (!cats.includes(activeCategory)) activeCategory = "VISOS";
+  const wrap = document.getElementById("categoryTabs");
+  wrap.innerHTML = cats.map(c =>
+    `<button class="tab ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderTabs();
+  renderProducts();
+}
+
+function renderProducts() {
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  const grid = document.getElementById("productGrid");
+
+  const filtered = PRODUCTS
+    .map((p, idx) => ({ ...p, idx }))
+    .filter(p => {
+      const matchCat = activeCategory === "VISOS" || p.cat === activeCategory;
+      const matchQuery = !q || p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    })
+    .sort((a, b) => {
+      const aOut = a.status.toLowerCase() !== "yra" ? 1 : 0;
+      const bOut = b.status.toLowerCase() !== "yra" ? 1 : 0;
+      if (aOut !== bOut) return aOut - bOut;
+      return a.idx - b.idx;
+    });
+
+  grid.innerHTML = filtered.map(p => {
+    const isSoldOut = p.status.toLowerCase() !== "yra";
+    const imgSrc = getImageSrc(p.img);
+    const hasPrice = typeof p.price === "number" && !isNaN(p.price);
+    const priceHtml = hasPrice
+      ? `<span class="price">${p.price.toFixed(2)}€</span>`
+      : `<span class="price negotiable">Kaina derinama</span>`;
+
+    return `
+      <div class="card ${isSoldOut ? "sold-out" : ""}">
+        <div class="card-img-wrap">
+          <span class="badge ${isSoldOut ? "out" : "in"}">${p.status}</span>
+          ${imgSrc
+            ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'placeholder-img\\'>🧨<br>PIRO MARKET</div>'" />`
+            : `<div class="placeholder-img">🧨<br>PIRO MARKET</div>`}
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.cat}</div>
+          <div class="card-title">${p.name}</div>
+          <div class="card-spec">${p.spec}</div>
+          <div class="card-footer">
+            ${priceHtml}
+            <button class="btn" ${isSoldOut ? "disabled" : ""} onclick="addToCart(${p.idx})">
+              ${isSoldOut ? "Išparduota" : "+ Į krepšelį"}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function addToCart(idx) {
+  cart[idx] = (cart[idx] || 0) + 1;
+  updateCartUI();
+  showToast(`Pridėta: ${PRODUCTS[idx].name}`);
+}
+
+function changeQty(idx, delta) {
+  cart[idx] = (cart[idx] || 0) + delta;
+  if (cart[idx] <= 0) delete cart[idx];
+  updateCartUI();
+  renderCartModal();
+}
+
+function updateCartUI() {
+  const entries = Object.entries(cart);
+  const bar = document.getElementById("cartBar");
+  if (entries.length === 0) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  let count = 0;
+  let total = 0;
+  for (const [idx, qty] of entries) {
+    count += qty;
+    const p = PRODUCTS[idx];
+    if (p && typeof p.price === "number") total += p.price * qty;
+  }
+  document.getElementById("cartCount").textContent = `${count} vnt. krepšelyje`;
+  document.getElementById("cartTotal").textContent = `${total.toFixed(2)}€`;
+}
+
+function openCart() {
+  renderCartModal();
+  document.getElementById("cartModal").classList.remove("hidden");
+}
+
+function closeCart() {
+  document.getElementById("cartModal").classList.add("hidden");
+}
+
+function renderCartModal() {
+  const wrap = document.getElementById("cartItems");
+  const entries = Object.entries(cart);
+  if (entries.length === 0) {
+    wrap.innerHTML = `<p style="color:var(--muted);">Krepšelis tuščias.</p>`;
+    document.getElementById("modalTotal").textContent = "0.00€";
+    return;
+  }
+  let total = 0;
+  wrap.innerHTML = entries.map(([idx, qty]) => {
+    const p = PRODUCTS[idx];
+    if (!p) return "";
+    const linePrice = typeof p.price === "number" ? `${(p.price * qty).toFixed(2)}€` : "Derinama";
+    if (typeof p.price === "number") total += p.price * qty;
+    return `
+      <div class="cart-item">
+        <div>
+          <strong>${p.name}</strong><br>
+          <small style="color:var(--muted);">${p.spec} • ${linePrice}</small>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+          <span>${qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("modalTotal").textContent = `${total.toFixed(2)}€`;
+}
+
+function copyOrder() {
+  const entries = Object.entries(cart);
+  if (!entries.length) return;
+  let total = 0;
+  const lines = entries.map(([idx, qty]) => {
+    const p = PRODUCTS[idx];
+    if (!p) return "";
+    const priceStr = typeof p.price === "number" ? `${(p.price * qty).toFixed(2)}€` : "Kaina derinama";
+    if (typeof p.price === "number") total += p.price * qty;
+    return `• ${p.name} (${p.spec}) x${qty} — ${priceStr}`;
+  }).filter(Boolean);
+  const ref = document.getElementById("refName").value.trim();
+  const gift = document.getElementById("giftChoice").value;
+
+  let text = `🔥 PIRO MARKET | NAUJAS UŽSAKYMAS 🔥\n\n${lines.join("\n")}\n\n💰 Viso: ${total.toFixed(2)}€`;
+  if (ref) text += `\n🤝 Pakvietė: ${ref}`;
+  if (gift) text += `\n🎁 Akcijos dovana: ${gift}`;
+
+  navigator.clipboard.writeText(text).then(() => showToast("Užsakymas nukopijuotas! Įklijuok į Discord/Telegram."));
+}
+
+// =========================================================================
+// 3. PAVEIKSLĖLIŲ DUOMENYS
+// =========================================================================
+const IMAGES = {
+  "item_1": "PiroPhoto/DumBumNano_1.jpg",
+  "item_2": "PiroPhoto/DumBumMicro_2.jpg",
+  "item_3": "PiroPhoto/PikoPirate60vnt_3.png",
+  "item_4": "PiroPhoto/DumBumRaudonos_4.jpg",
+  "item_5": "PiroPhoto/DumBumBirdBangers50vnt_5.jpg",
+  "item_6": "PiroPhoto/Sidabriniai_6.png",
+  "item_7": "PiroPhoto/DumBumSilver_7.jpg",
+  "item_8": "PiroPhoto/MiniDumBum_8.jpg",
+  "item_9": "PiroPhoto/MonsterGreen_9.jpg",
+  "item_10": "PiroPhoto/NoLimits_10.jpg",
+  "item_11": "PiroPhoto/Megattron_11.png",
+  "item_12": "PiroPhoto/Mata_12.png",
+  "item_13": "PiroPhoto/SmallZomBum_13.png",
+  "item_14": "PiroPhoto/Android_14.png",
+  "item_15": "PiroPhoto/Cyborg_15.png",
+  "item_16": "PiroPhoto/Banger_16.png",
+  "item_17": "PiroPhoto/ZomBumBig_17.png",
+  "item_18": "PiroPhoto/XBull_18.png",
+  "item_19": "PiroPhoto/DumBum2g_19.jpg",
+  "item_20": "PiroPhoto/SilverCrackers2025_20.png",
+  "item_21": "PiroPhoto/Tarantula_21.png",
+  "item_22": "PiroPhoto/BlackSpider_22.png",
+  "item_23": "PiroPhoto/FP3BlackOriginalBanger_23.png",
+  "item_24": "PiroPhoto/BlackWidow_24.jpg",
+  "item_25": "PiroPhoto/FighterBullDog_25.png",
+  "item_26": "PiroPhoto/KrachmenProH2_26.jpg",
+  "item_27": "PiroPhoto/ColorSalute_27.jpg",
+  "item_28": "PiroPhoto/DumBum30vnt_28.jpg",
+  "item_29": "PiroPhoto/LaBombaMinis_29.jpg",
+  "item_30": "PiroPhoto/RedBoom_30.png",
+  "item_31": "PiroPhoto/NoLimits_31.jpg",
+  "item_100": "PiroPhoto/SmallSmokes6_100.jpg",
+  "item_101": "PiroPhoto/Dumine_Balta_101.jpg",
+  "item_102": "PiroPhoto/Dumine_Rozine_102.jpg",
+  "item_103": "PiroPhoto/Dumine_Red_103.png",
+  "item_150": "PiroPhoto/RedPeony_150.jpg",
+  "item_151": "PiroPhoto/Mini2_151.jpg",
+  "item_152": "PiroPhoto/RedDragon_152.jpg",
+  "item_153": "PiroPhoto/MiniCrack100_153.jpg",
+  "item_200": "PiroPhoto/Mazi50suviu_200.jpg",
+  "item_201": "PiroPhoto/Treniruoklis500_201.jpg",
+  "item_202": "PiroPhoto/CelebrationCracker1000__202.png",
+  "item_250": "PiroPhoto/Kibir16_250.jpg",
+  "item_251": "PiroPhoto/Kibir40_251.jpg",
+};
+
+// Paleidimas
+renderTabs();
+renderProducts();
+loadProductsFromSheet();
+</script>
+</body>
+</html>
